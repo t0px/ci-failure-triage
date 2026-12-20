@@ -1,18 +1,34 @@
 import { test, expect } from "@playwright/test"
 
-test("page opens", async ({ page }) => {
-    await page.goto("https://demo.playwright.dev/todomvc")
-    await expect(page.locator("header")).toHaveText("todos")
+test.beforeEach(async ({ page }) => {
+    await page.goto("/todomvc")
 })
 
-test("adds new todo", async ({ page }) => {
-    await page.goto("https://demo.playwright.dev/todomvc")
-    const todoTestTitle = "Test"
-    const input = page.locator(".new-todo")
+test("has title", async ({ page }) => {
+    await expect(page.getByRole("heading", { name: "todos" })).toBeVisible()
+})
 
-    await input.fill(todoTestTitle)
-    await input.press("Enter")
+test.describe("todo actions", async () => {
+    let todoTestTitle: string
 
-    // check todo exists
-    await expect(page.getByTestId("todo-title")).toHaveText(todoTestTitle)
+    test.beforeEach(async ({ page }) => {
+        todoTestTitle = "Test"
+        const todoInput = page.getByPlaceholder("What needs to be done?")
+
+        await todoInput.fill(todoTestTitle)
+        await todoInput.press("Enter")
+    })
+
+    test("adds new todo", async ({ page }) => {
+        // check todo exists & count is 1
+        await expect(page.getByTestId("todo-title")).toHaveText(todoTestTitle)
+        await expect(page.getByTestId("todo-count")).toHaveCount(1)
+    })
+
+    test("marks test as complete", async ({ page }) => {
+        await page.getByRole("checkbox", { name: "Toggle Todo" }).check()
+        await expect(
+            page.getByTestId("todo-item").filter({ hasText: todoTestTitle }),
+        ).toHaveClass("completed")
+    })
 })
