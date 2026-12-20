@@ -1,0 +1,22 @@
+{
+  "name": "ci-failure-triage",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/t0px/ci-failure-triage.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/t0px/ci-failure-triage/issues"
+  },
+  "homepage": "https://github.com/t0px/ci-failure-triage#readme",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}
